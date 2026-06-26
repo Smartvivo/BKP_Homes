@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home & Kitchen Finds - Elevate Your Space Beautifully</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            cream: '#faf7f2',       // Soft, warm cream background
+                            orange: '#d87c3c',      // Brand accent orange
+                            orangeHover: '#c06a2e', // Hover state orange
+                            dark: '#1e1e1e',        // Charcoal dark primary
+                            charcoal: '#3b2e24',    // Darker brand brown
+                            muted: '#6b5f52',       // Muted details text
+                            cardBg: '#f5f0ea',      // Card backgrounds
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-fast': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #faf7f2;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #e2dad2;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c9b8a8;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #faf7f2;
+            color: #1e1e1e;
+            overflow-x: hidden;
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #1e1e1e 40%, #d87c3c 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Abstract shapes styling */
+        .shape-ellipse-1 {
+            position: absolute;
+            width: 480px;
+            height: 480px;
+            border: 1px solid rgba(216, 124, 60, 0.12);
+            border-radius: 50%;
+            top: 15%;
+            right: 5%;
+            pointer-events: none;
+            z-index: 0;
+            transform: rotate(-15deg);
+        }
+
+        .shape-ellipse-2 {
+            position: absolute;
+            width: 580px;
+            height: 380px;
+            border: 1.5px dashed rgba(216, 124, 60, 0.08);
+            border-radius: 50%;
+            top: 25%;
+            right: -5%;
+            pointer-events: none;
+            z-index: 0;
+            transform: rotate(20deg);
+        }
+
+        /* Reveal Animation class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Card Hover transitions */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px -16px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Primary Pill Buttons */
+        .btn-hero {
+            background: #1e1e1e;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.01em;
+            font-size: 0.9rem;
+        }
+
+        .btn-hero:hover {
+            background: #d87c3c;
+            transform: scale(1.02);
+            box-shadow: 0 12px 30px -10px rgba(216, 124, 60, 0.35);
+        }
+
+        .btn-outline {
+            border: 2px solid #1e1e1e;
+            color: #1e1e1e;
+            padding: 0.75rem 2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline:hover {
+            background: #1e1e1e;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        /* Floating organic blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.12;
+            pointer-events: none;
+        }
+
+        .blob-1 {
+            width: 450px;
+            height: 450px;
+            background: #d87c3c;
+            top: -100px;
+            right: -50px;
+        }
+
+        .blob-2 {
+            width: 350px;
+            height: 350px;
+            background: #c9b8a8;
+            bottom: -50px;
+            left: -100px;
+        }
+
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            /* IE and Edge */
+            scrollbar-width: none;
+            /* Firefox */
+        }
+    </style>
+</head>
+
+<body class="bg-brand-cream">
+
+
+    <!-- ======== NAVIGATION ======== -->
+    <nav class="sticky top-0 left-0 w-full z-40 px-6 py-4 bg-white/80 backdrop-blur-md border-b border-[#f0ebe4]/60">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+                <img src="images/bkp-logo.png" alt="BKP Homes Furniture" class="h-10 md:h-12 w-auto object-contain">
+                <span class="text-xl md:text-2xl font-black tracking-tight text-brand-dark">BKPHOMES</span>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-10 text-sm font-semibold text-brand-charcoal">
+                <a href="#home" class="hover:text-brand-orange transition">Home</a>
+                <a href="about.html" class="hover:text-brand-orange transition">About</a>
+
+                <!-- Categories Dropdown -->
+                <div class="relative group py-4">
+                    <a href="#collections" class="hover:text-brand-orange transition flex items-center gap-1.5">
+                        Categories <i
+                            class="fa-solid fa-chevron-down text-[10px] transition-transform group-hover:rotate-180"></i>
+                    </a>
+                    <!-- Dropdown Panel -->
+                    <div
+                        class="absolute top-full left-0 w-56 bg-white border border-[#f0ebe4] rounded-2xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-3 group-hover:translate-y-0 z-50 overflow-hidden">
+                        <ul class="py-3 text-brand-dark font-medium">
+                            <li><a href="shop.html"
+                                    class="block px-5 py-2.5 text-sm hover:bg-brand-cream hover:text-brand-orange transition">Accent
+                                    Furniture</a></li>
+                            <li><a href="shop.html"
+                                    class="block px-5 py-2.5 text-sm hover:bg-brand-cream hover:text-brand-orange transition">Dining
+                                    Furniture</a></li>
+                            <li><a href="shop.html"
+                                    class="block px-5 py-2.5 text-sm hover:bg-brand-cream hover:text-brand-orange transition">Living
+                                    Room</a></li>
+                            <li><a href="shop.html"
+                                    class="block px-5 py-2.5 text-sm hover:bg-brand-cream hover:text-brand-orange transition">Kitchen
+                                    & Dining</a></li>
+                            <li><a href="shop.html"
+                                    class="block px-5 py-2.5 text-sm hover:bg-brand-cream hover:text-brand-orange transition">Kitchen
+                                    Accessories</a></li>
+                            <li><a href="shop.html"
+                                    class="block px-5 py-2.5 text-sm hover:bg-brand-cream hover:text-brand-orange transition">Storage
+                                    & Organizers</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <a href="#shop" class="hover:text-brand-orange transition">Trending</a>
+                <a href="#location" class="hover:text-brand-orange transition">Showroom</a>
+                <a href="#blog" class="hover:text-brand-orange transition">Inspiration</a>
+            </div>
+
+            <!-- Utilities -->
+            <div class="flex items-center gap-5">
+                <!-- Search -->
+                <button onclick="toggleSearchModal(true)" class="text-brand-charcoal hover:text-brand-orange transition"
+                    aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                </button>
+
+                <!-- Wishlist -->
+                <button onclick="showWishlistToast()"
+                    class="text-brand-charcoal hover:text-brand-orange transition relative" aria-label="Wishlist">
+                    <i class="fa-regular fa-heart text-lg"></i>
+                    <span id="wishlist-count"
+                        class="absolute -top-2 -right-2 bg-brand-orange text-white text-[10px] w-4.5 h-4.5 rounded-full flex items-center justify-center font-bold hidden">0</span>
+                </button>
+
+                <!-- Cart Drawer Toggle -->
+                <button onclick="toggleCartDrawer(true)"
+                    class="text-brand-charcoal hover:text-brand-orange transition relative" aria-label="Cart">
+                    <i class="fa-solid fa-bag-shopping text-lg"></i>
+                    <span id="cart-count"
+                        class="absolute -top-2 -right-2 bg-brand-orange text-white text-[9px] w-4.5 h-4.5 rounded-full flex items-center justify-center font-bold hidden">0</span>
+                </button>
+
+                <!-- CTA Mobile Button -->
+                <a href="shop.html"
+                    class="hidden sm:inline-block bg-brand-dark text-white hover:bg-brand-orange px-5 py-2.5 rounded-full text-xs font-bold tracking-wide transition shadow-sm">
+                    EXPLORE SHOP
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ======== HERO SECTION ======== -->
+    <section id="home"
+        class="relative overflow-hidden bg-gradient-to-b from-brand-cream to-white pt-10 pb-16 lg:pt-16 lg:pb-24 flex items-center">
+        <!-- Shapes & Blobs -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="shape-ellipse-1"></div>
+        <div class="shape-ellipse-2"></div>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+                <!-- Left Content -->
+                <div class="space-y-6 text-left" data-aos="fade-right">
+                    <div
+                        class="inline-flex items-center gap-2 bg-white/90 backdrop-blur-sm px-4 py-1.5 rounded-full border border-[#f0ebe4] shadow-sm">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-brand-charcoal">Trending
+                            Collections 2026</span>
+                    </div>
+
+                    <h1
+                        class="text-4xl md:text-5xl lg:text-6xl font-black leading-[1.1] tracking-tight text-brand-dark">
+                        Elevate Your <br />
+                        <span class="gradient-text">Space</span> <br />
+                        Beautifully.
+                    </h1>
+
+                    <p class="text-base md:text-lg text-brand-charcoal max-w-lg leading-relaxed font-medium">
+                        Discover stylish pieces for your home & kitchen that blend comfort, function, and elegance.
+                        Crafted for those who refuse to settle.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#shop" class="btn-hero">
+                            Explore Collection <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <button onclick="toggleVideoModal(true)" class="btn-outline">
+                            <i class="fa-regular fa-circle-play text-lg"></i> Watch Story
+                        </button>
+                    </div>
+
+                    <!-- Trust Badges / Stats -->
+                    <div class="grid grid-cols-3 gap-6 pt-8 border-t border-[#e2dad2]">
+                        <div>
+                            <div class="text-3xl sm:text-4xl font-extrabold text-brand-dark">12k+</div>
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-brand-muted mt-1">Happy
+                                Customers</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl sm:text-4xl font-extrabold text-brand-dark">98%</div>
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-brand-muted mt-1">Retention
+                                Rate</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl sm:text-4xl font-extrabold text-brand-dark">4.9</div>
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-brand-muted mt-1">Average
+                                Rating</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Product Graphic -->
+                <div class="relative flex justify-center lg:justify-end" data-aos="fade-left" data-aos-delay="150">
+                    <div class="relative w-9/12 md:w-7/12 lg:w-10/12 z-10 animate-float">
+                        <!-- Background Blob -->
+                        <div
+                            class="absolute inset-0 bg-[#d87c3c]/10 rounded-[3rem] rotate-3 -z-10 border border-[#d87c3c]/5 scale-105">
+                        </div>
+
+                        <!-- Hero Image -->
+                        <img id="heroMainImage" src="images/hero_chair.png" alt="Accent Cozy Chair Beige"
+                            class="w-full max-h-[340px] md:max-h-[420px] object-contain rounded-[3rem] transition-all duration-700 ease-in-out hover:scale-102">
+
+                        <!-- Floating Swatch Selector -->
+                        <div
+                            class="absolute -top-20 -left-6 md:-left-12 lg:-left-6 xl:-left-12 bg-white rounded-3xl shadow-2xl p-5 border border-[#f0ebe4] w-full max-w-[260px] text-left">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 id="heroCardTitle" class="font-extrabold text-brand-dark text-sm">Accent Chair
+                                    </h3>
+                                    <p id="heroCardSubtitle" class="text-xs text-brand-muted font-semibold">Cozy Beige
+                                    </p>
+                                </div>
+                                <span id="heroCardPrice" class="font-black text-brand-dark text-sm">₹15,687</span>
+                            </div>
+                            <hr class="my-3 border-[#f0ebe4]">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-brand-muted">Select Color</span>
+                                <div class="flex gap-2.5">
+                                    <button onclick="switchHeroColor('beige')"
+                                        class="w-5 h-5 rounded-full bg-[#E5DDCB] border-2 border-white ring-2 ring-brand-dark transition-all"
+                                        id="colorBtn-beige" title="Cozy Beige" aria-label="Beige color"></button>
+                                    <button onclick="switchHeroColor('brown')"
+                                        class="w-5 h-5 rounded-full bg-[#70483C] border-2 border-white transition-all hover:ring-2 hover:ring-brand-dark"
+                                        id="colorBtn-brown" title="Vintage Leather Brown"
+                                        aria-label="Brown color"></button>
+                                    <button onclick="switchHeroColor('grey')"
+                                        class="w-5 h-5 rounded-full bg-[#525453] border-2 border-white transition-all hover:ring-2 hover:ring-brand-dark"
+                                        id="colorBtn-grey" title="Slate Grey" aria-label="Grey color"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======== CIRCULAR CATEGORIES ======== -->
+    <section id="collections" class="max-w-7xl mx-auto px-6 md:px-8 py-10 relative z-10" data-aos="fade-up">
+        <div class="flex items-center justify-between overflow-x-auto gap-6 sm:gap-10 pt-4 pb-6 no-scrollbar">
+
+            <!-- Circle 1: Accent Chair -->
+            <a href="#shop" onclick="clickPopularSearch('Chair')"
+                class="flex-shrink-0 group text-center block focus:outline-none">
+                <div
+                    class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-white border border-[#f0ebe4] shadow-xs flex items-center justify-center p-0 group-hover:border-brand-orange group-hover:shadow-md transition-all duration-300">
+                    <img src="images/hero_chair.png" alt="Accent Chairs"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <span
+                    class="text-xs sm:text-sm font-extrabold text-brand-dark mt-3 block group-hover:text-brand-orange transition">Accent
+                    Chairs</span>
+            </a>
+
+            <!-- Circle 2: Sofa (Lifestyle Room Crop) -->
+            <a href="#shop" onclick="clickPopularSearch('Sofa')"
+                class="flex-shrink-0 group text-center block focus:outline-none">
+                <div
+                    class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-white border border-[#f0ebe4] shadow-xs flex items-center justify-center p-0 group-hover:border-brand-orange group-hover:shadow-md transition-all duration-300">
+                    <img src="images/living_room_collection.png" alt="Sofas"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <span
+                    class="text-xs sm:text-sm font-extrabold text-brand-dark mt-3 block group-hover:text-brand-orange transition">Cozy
+                    Sofas</span>
+            </a>
+
+            <!-- Circle 3: Dining Chair -->
+            <a href="#shop" onclick="clickPopularSearch('Dining')"
+                class="flex-shrink-0 group text-center block focus:outline-none">
+                <div
+                    class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-white border border-[#f0ebe4] shadow-xs flex items-center justify-center p-0 group-hover:border-brand-orange group-hover:shadow-md transition-all duration-300">
+                    <img src="images/dining_chair.png" alt="Dining Chairs"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <span
+                    class="text-xs sm:text-sm font-extrabold text-brand-dark mt-3 block group-hover:text-brand-orange transition">Dining
+                    Chairs</span>
+            </a>
+
+            <!-- Circle 4: Side Table -->
+            <a href="#shop" onclick="clickPopularSearch('Table')"
+                class="flex-shrink-0 group text-center block focus:outline-none">
+                <div
+                    class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-white border border-[#f0ebe4] shadow-xs flex items-center justify-center p-0 group-hover:border-brand-orange group-hover:shadow-md transition-all duration-300">
+                    <img src="images/side_table.png" alt="Side Tables"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <span
+                    class="text-xs sm:text-sm font-extrabold text-brand-dark mt-3 block group-hover:text-brand-orange transition">Side
+                    Tables</span>
+            </a>
+
+            <!-- Circle 5: Cookware (Lifestyle Crop) -->
+            <a href="#shop" onclick="clickPopularSearch('Pot')"
+                class="flex-shrink-0 group text-center block focus:outline-none">
+                <div
+                    class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-white border border-[#f0ebe4] shadow-xs flex items-center justify-center p-0 group-hover:border-brand-orange group-hover:shadow-md transition-all duration-300">
+                    <img src="images/kitchen_essentials.png" alt="Kitchenware"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <span
+                    class="text-xs sm:text-sm font-extrabold text-brand-dark mt-3 block group-hover:text-brand-orange transition">Kitchen
+                    Pots</span>
+            </a>
+
+            <!-- Circle 6: Ceramic Dinnerware -->
+            <a href="#shop" onclick="clickPopularSearch('Dinner Set')"
+                class="flex-shrink-0 group text-center block focus:outline-none">
+                <div
+                    class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-white border border-[#f0ebe4] shadow-xs flex items-center justify-center p-0 group-hover:border-brand-orange group-hover:shadow-md transition-all duration-300">
+                    <img src="images/dinner_set.png" alt="Ceramic Dinnersets"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <span
+                    class="text-xs sm:text-sm font-extrabold text-brand-dark mt-3 block group-hover:text-brand-orange transition">Ceramic
+                    Sets</span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- ======== TRENDING PRODUCTS ======== -->
+    <section id="shop" class="max-w-[85rem] mx-auto px-4 sm:px-6 md:px-8 py-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12" data-aos="fade-up">
+            <div>
+                <span class="text-brand-orange font-bold uppercase tracking-[0.3em] text-xs">Featured</span>
+                <h2 class="text-4xl md:text-5xl font-black tracking-tight mt-2">Trending Finds</h2>
+            </div>
+            <a href="#shop"
+                class="text-sm font-bold text-brand-orange hover:underline flex items-center gap-2 mt-2 md:mt-0">
+                View All Products <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <!-- Responsive Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4 md:gap-6" id="trending-grid">
+
+            <!-- Product 1 -->
+            <div class="group bg-white rounded-3xl overflow-hidden shadow-sm border border-[#f0ebe4] hover:shadow-xl transition-all duration-500 flex flex-col justify-between"
+                data-aos="fade-up" data-aos-id="1">
+                <div class="overflow-hidden relative bg-[#f5f0ea] aspect-square flex items-center justify-center p-0">
+                    <img src="images/dining_chair.png" alt="Modern Dining Chair"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+                    <span
+                        class="absolute top-4 left-4 z-10 bg-brand-orange text-white text-[9px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Sale</span>
+
+                    <!-- Wishlist Heart Button -->
+                    <button onclick="toggleWishlist(1, event)"
+                        class="absolute top-4 right-4 z-10 bg-white/80 backdrop-blur-sm w-9 h-9 rounded-full flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300 hover:bg-brand-orange hover:text-white"
+                        aria-label="Wishlist">
+                        <i class="fa-regular fa-heart text-sm" id="heart-icon-1"></i>
+                    </button>
+
+                    <!-- Hover quick actions -->
+                    <div
+                        class="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex gap-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300">
+                        <button onclick="openQuickView(1)"
+                            class="w-10 h-10 rounded-full bg-white hover:bg-brand-orange hover:text-white flex items-center justify-center shadow-lg transition-transform hover:scale-105"
+                            title="Quick View" aria-label="Quick View"><i class="fa-regular fa-eye"></i></button>
+                        <button onclick="quickAddToCart(1)"
+                            class="w-10 h-10 rounded-full bg-white hover:bg-brand-orange hover:text-white flex items-center justify-center shadow-lg transition-transform hover:scale-105"
+                            title="Add to Cart" aria-label="Add to Cart"><i class="fa-solid fa-cart-plus"></i></button>
+                    </div>
+                </div>
+                <div class="p-4 sm:p-5 text-left flex-grow flex flex-col justify-between">
+                    <div>
+                        <h4
+                            class="font-bold text-sm text-brand-dark group-hover:text-brand-orange transition duration-300">
+                            Modern Dining Chair</h4>
+                        <div class="flex items-center gap-1 mt-2 text-brand-orange text-xs">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i>
+                            <span class="text-[10px] text-brand-muted ml-1">(124)</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between mt-4 pt-3 border-t border-brand-cream">
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-base text-brand-dark">₹11,537</span>
+                            <span class="text-xs text-brand-muted line-through">₹14,940</span>
+                        </div>
+                        <button onclick="quickAddToCart(1)"
+                            class="text-brand-orange hover:text-brand-orangeHover text-xs font-bold" aria-label="Buy">+
+                            Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="group bg-white rounded-3xl overflow-hidden shadow-sm border border-[#f0ebe4] hover:shadow-xl transition-all duration-500 flex flex-col justify-between"
+                data-aos="fade-up" data-aos-delay="50" data-product-id="2">
+                <div class="overflow-hidden relative bg-[#f5f0ea] aspect-square flex items-center justify-center p-0">
+                    <img src="images/side_table.png" alt="Minimalist Side Table"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+
+                    <button onclick="toggleWishlist(2, event)"
+                        class="absolute top-4 right-4 z-10 bg-white/80 backdrop-blur-sm w-9 h-9 rounded-full flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300 hover:bg-brand-orange hover:text-white"
+                        aria-label="Wishlist">
+                        <i class="fa-regular fa-heart text-sm" id="heart-icon-2"></i>
+                    </button>
+
+                    <div
+                        class="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex gap-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300">
+                        <button onclick="openQuickView(2)"
+                            class="w-10 h-10 rounded-full bg-white hover:bg-brand-orange hover:text-white flex items-center justify-center shadow-lg transition-transform hover:scale-105"
+                            title="Quick View" aria-label="Quick View"><i class="fa-regular fa-eye"></i></button>
+                        <button onclick="quickAddToCart(2)"
+                            class="w-10 h-10 rounded-full bg-white hover:bg-brand-orange hover:text-white flex items-center justify-center shadow-lg transition-transform hover:scale-105"
+                            title="Add to Cart" aria-label="Add to Cart"><i class="fa-solid fa-cart-plus"></i></button>
+                    </div>
+                </div>
+                <div class="p-4 sm:p-5 text-left flex-grow flex flex-col justify-between">
+                    <div>
+                        <h4
+                            class="font-bold text-sm text-brand-dark group-hover:text-brand-orange transition duration-300">
+                            Minimalist Side Table</h4>
+                        <div class="flex items-center gap-1 mt-2 text-brand-orange text-xs">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-regular fa-star"></i>
+                            <span class="text-[10px] text-brand-muted ml-1">(96)</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between mt-4 pt-3 border-t border-brand-cream">
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-base text-brand-dark">₹8,217</span>
+                            <span class="text-xs text-brand-muted line-through">₹10,790</span>
+                        </div>
+                        <button onclick="quickAddToCart(2)"
+                            class="text-brand-orange hover:text-brand-orangeHover text-xs font-bold" aria-label="Buy">+
+                            Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="group bg-white rounded-3xl overflow-hidden shadow-sm border border-[#f0ebe4] hover:shadow-xl transition-all duration-500 flex flex-col justify-between"
+                data-aos="fade-up" data-aos-delay="100" data-product-id="3">
+                <div class="overflow-hidden relative bg-[#f5f0ea] aspect-square flex items-center justify-center p-0">
+                    <img src="images/dinner_set.png" alt="Ceramic Dinner Set"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+                    <span
+                        class="absolute top-4 left-4 z-10 bg-brand-orange text-white text-[9px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Sale</span>
+
+                    <button onclick="toggleWishlist(3, event)"
+                        class="absolute top-4 right-4 z-10 bg-white/80 backdrop-blur-sm w-9 h-9 rounded-full flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300 hover:bg-brand-orange hover:text-white"
+                        aria-label="Wishlist">
+                        <i class="fa-regular fa-heart text-sm" id="heart-icon-3"></i>
+                    </button>
+
+                    <div
+                        class="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex gap-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300">
+                        <button onclick="openQuickView(3)"
+                            class="w-10 h-10 rounded-full bg-white hover:bg-brand-orange hover:text-white flex items-center justify-center shadow-lg transition-transform hover:scale-105"
+                            title="Quick View" aria-label="Quick View"><i class="fa-regular fa-eye"></i></button>
+                        <button onclick="quickAddToCart(3)"
+                            class="w-10 h-10 rounded-full bg-white hover:bg-brand-orange hover:text-white flex items-center justify-center shadow-lg transition-transform hover:scale-105"
+                            title="Add to Cart" aria-label="Add to Cart"><i class="fa-solid fa-cart-plus"></i></button>
+                    </div>
+                </div>
+                <div class="p-4 sm:p-5 text-left flex-grow flex flex-col justify-between">
+                    <div>
+                        <h4
+                            class="font-bold text-sm text-brand-dark group-hover:text-brand-orange transition duration-300">
+                            Ceramic Dinner Set</h4>
+                        <div class="flex items-center gap-1 mt-2 text-brand-orange text-xs">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i>
+                            <span class="text-[10px] text-brand-muted ml-1">(240)</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between mt-4 pt-3 border-t border-brand-cream">
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-base text-brand-dark">₹6,557</span>
+                            <span class="text-xs text-brand-muted line-through">₹8,300</span>
+                        </div>
+                        <button onclick="quickAddToCart(3)"
+                            class="text-brand-orange hover:text-brand-orangeHover text-xs font-bold" aria-label="Buy">+
+                            Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="group bg-white rounded-3xl overflow-hidden shadow-sm border border-[#f0ebe4] hover:shadow-xl transition-all duration-500 flex flex-col justify-between"
+                data-aos="fade-up" data-aos-delay="150" data-product-id="4">
+                <div class="overflow-hidden relative bg-[#f5f0ea] aspect-square flex items-center justify-center p-0">
+                    <img src="images/kitchen_rack.png" alt="Wooden Kitchen Rack"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+
+                    <button onclick="toggleWishlist(4, event)"
+                        class="absolute top-4 right-4 z-10 bg-white/80 backdrop-blur-sm w-9 h-9 rounded-full flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300 hover:bg-brand-orange hover:text-white"
+                        aria-label="Wishlist">
+                        <i class="fa-regular fa-heart text-sm" id="heart-icon-4"></i>
+                    </button>
+
+                    <div
+                        class="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex gap-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300">
+                        <button onclick="openQuickView(4)"
+                            class="w-10 h-10 rounded-full bg-white hover:bg-brand-orange hover:text-white flex items-center justify-center shadow-lg transition-transform hover:scale-105"
+                            title="Quick View" aria-label="Quick View"><i class="fa-regular fa-eye"></i></button>
+                        <button onclick="quickAddToCart(4)"
+                            class="w-10 h-10 rounded-full bg-white hover:bg-brand-orange hover:text-white flex items-center justify-center shadow-lg transition-transform hover:scale-105"
+                            title="Add to Cart" aria-label="Add to Cart"><i class="fa-solid fa-cart-plus"></i></button>
+                    </div>
+                </div>
+                <div class="p-4 sm:p-5 text-left flex-grow flex flex-col justify-between">
+                    <div>
+                        <h4
+                            class="font-bold text-sm text-brand-dark group-hover:text-brand-orange transition duration-300">
+                            Wooden Kitchen Rack</h4>
+                        <div class="flex items-center gap-1 mt-2 text-brand-orange text-xs">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-regular fa-star"></i>
+                            <span class="text-[10px] text-brand-muted ml-1">(52)</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between mt-4 pt-3 border-t border-brand-cream">
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-base text-brand-dark">₹10,707</span>
+                            <span class="text-xs text-brand-muted line-through">₹14,110</span>
+                        </div>
+                        <button onclick="quickAddToCart(4)"
+                            class="text-brand-orange hover:text-brand-orangeHover text-xs font-bold" aria-label="Buy">+
+                            Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="group bg-white rounded-3xl overflow-hidden shadow-sm border border-[#f0ebe4] hover:shadow-xl transition-all duration-500 flex flex-col justify-between"
+                data-aos="fade-up" data-aos-delay="200" data-product-id="5">
+                <div class="overflow-hidden relative bg-[#f5f0ea] aspect-square flex items-center justify-center p-0">
+                    <img src="images/storage_jars.png" alt="Glass Storage Jar"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+
+                    <button onclick="toggleWishlist(5, event)"
+                        class="absolute top-4 right-4 z-10 bg-white/80 backdrop-blur-sm w-9 h-9 rounded-full flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300 hover:bg-brand-orange hover:text-white"
+                        aria-label="Wishlist">
+                        <i class="fa-regular fa-heart text-sm" id="heart-icon-5"></i>
+                    </button>
+
+                    <div
+                        class="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex gap-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300">
+                        <button onclick="openQuickView(5)"
+                            class="w-10 h-10 rounded-full bg-white hover:bg-brand-orange hover:text-white flex items-center justify-center shadow-lg transition-transform hover:scale-105"
+                            title="Quick View" aria-label="Quick View"><i class="fa-regular fa-eye"></i></button>
+                        <button onclick="quickAddToCart(5)"
+                            class="w-10 h-10 rounded-full bg-white hover:bg-brand-orange hover:text-white flex items-center justify-center shadow-lg transition-transform hover:scale-105"
+                            title="Add to Cart" aria-label="Add to Cart"><i class="fa-solid fa-cart-plus"></i></button>
+                    </div>
+                </div>
+                <div class="p-4 sm:p-5 text-left flex-grow flex flex-col justify-between">
+                    <div>
+                        <h4
+                            class="font-bold text-sm text-brand-dark group-hover:text-brand-orange transition duration-300">
+                            Glass Storage Jar</h4>
+                        <div class="flex items-center gap-1 mt-2 text-brand-orange text-xs">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i>
+                            <span class="text-[10px] text-brand-muted ml-1">(188)</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between mt-4 pt-3 border-t border-brand-cream">
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-base text-brand-dark">₹1,992</span>
+                            <span class="text-xs text-brand-muted line-through">₹2,656</span>
+                        </div>
+                        <button onclick="quickAddToCart(5)"
+                            class="text-brand-orange hover:text-brand-orangeHover text-xs font-bold" aria-label="Buy">+
+                            Add</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <!-- ======== SHOP THE LOOK (INTERACTIVE SHOWROOM) ======== -->
+    <section id="shop-look" class="max-w-[85rem] mx-auto px-4 sm:px-6 md:px-8 py-20 border-t border-[#f0ebe4]/30">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <span class="text-brand-orange font-bold uppercase tracking-[0.3em] text-xs">Interactive Showroom</span>
+            <h2 class="text-4xl md:text-5xl font-black tracking-tight mt-3">Shop the <span
+                    class="text-brand-orange">Look</span></h2>
+            <p class="text-brand-charcoal mt-3 max-w-md mx-auto font-medium">Explore each signature piece in this
+                curated living space by clicking on the glowing hotspots.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+
+            <!-- Left Column: Interactive Lifestyle Image -->
+            <div class="lg:col-span-7 flex" data-aos="fade-right">
+                <div
+                    class="w-full relative overflow-hidden rounded-[2.5rem] border border-[#f0ebe4]/60 bg-brand-cream aspect-square lg:aspect-auto min-h-[380px] lg:min-h-[500px] group shadow-xs">
+                    <!-- Main Lifestyle Image -->
+                    <img src="images/living_room_collection.png" alt="Curated Living Room Look"
+                        class="absolute inset-0 w-full h-full object-cover group-hover:scale-102 transition-transform duration-700 ease-in-out">
+
+                    <!-- Dark Gradient Overlay (subtle, top & bottom) -->
+                    <div
+                        class="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/20 pointer-events-none">
+                    </div>
+
+                    <!-- Hotspot 1: Dining Chair -->
+                    <button onclick="toggleHotspot(1)"
+                        class="absolute top-[55%] left-[25%] z-20 group/spot flex items-center justify-center focus:outline-none"
+                        aria-label="Shop Dining Chair">
+                        <span class="absolute w-8 h-8 rounded-full bg-brand-orange/40 animate-ping"></span>
+                        <span
+                            class="relative w-6 h-6 rounded-full bg-brand-orange text-white border-2 border-white flex items-center justify-center shadow-lg transition-transform group-hover/spot:scale-110">
+                            <i class="fa-solid fa-plus text-[9px]"></i>
+                        </span>
+                    </button>
+                    <!-- Hotspot 1 Popover -->
+                    <div id="hotspot-popover-1"
+                        class="absolute top-[30%] left-[4%] z-30 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-2xl border border-[#f0ebe4]/60 w-[240px] pointer-events-none opacity-0 scale-95 transition-all duration-300 text-left">
+                        <div class="flex gap-3">
+                            <img src="images/dining_chair.png" alt="Modern Dining Chair"
+                                class="w-14 h-14 rounded-xl object-contain bg-brand-cream border border-[#f0ebe4]/40 p-1">
+                            <div class="flex-1 min-w-0">
+                                <h4 class="font-extrabold text-brand-dark text-xs truncate">Modern Dining Chair</h4>
+                                <p class="text-[10px] text-brand-muted font-bold truncate mt-0.5">Warm Ash Wood</p>
+                                <div class="flex items-center justify-between mt-2">
+                                    <span class="font-black text-brand-dark text-xs">₹11,537</span>
+                                    <button onclick="quickAddToCart(1); toggleHotspot(1)"
+                                        class="bg-brand-orange hover:bg-brand-orangeHover text-white text-[9px] font-black px-2.5 py-1 rounded-full transition shadow-sm">
+                                        + Add
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- arrow caret -->
+                        <div
+                            class="absolute bottom-[-6px] left-[32%] w-3 h-3 bg-white border-r border-b border-[#f0ebe4]/60 rotate-45">
+                        </div>
+                    </div>
+
+                    <!-- Hotspot 2: Side Table -->
+                    <button onclick="toggleHotspot(2)"
+                        class="absolute top-[62%] left-[68%] z-20 group/spot flex items-center justify-center focus:outline-none"
+                        aria-label="Shop Side Table">
+                        <span class="absolute w-8 h-8 rounded-full bg-brand-orange/40 animate-ping"></span>
+                        <span
+                            class="relative w-6 h-6 rounded-full bg-brand-orange text-white border-2 border-white flex items-center justify-center shadow-lg transition-transform group-hover/spot:scale-110">
+                            <i class="fa-solid fa-plus text-[9px]"></i>
+                        </span>
+                    </button>
+                    <!-- Hotspot 2 Popover -->
+                    <div id="hotspot-popover-2"
+                        class="absolute top-[37%] left-[45%] z-30 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-2xl border border-[#f0ebe4]/60 w-[240px] pointer-events-none opacity-0 scale-95 transition-all duration-300 text-left">
+                        <div class="flex gap-3">
+                            <img src="images/side_table.png" alt="Minimalist Side Table"
+                                class="w-14 h-14 rounded-xl object-contain bg-brand-cream border border-[#f0ebe4]/40 p-1">
+                            <div class="flex-1 min-w-0">
+                                <h4 class="font-extrabold text-brand-dark text-xs truncate">Minimalist Side Table</h4>
+                                <p class="text-[10px] text-brand-muted font-bold truncate mt-0.5">Oak Tri-Leg Base</p>
+                                <div class="flex items-center justify-between mt-2">
+                                    <span class="font-black text-brand-dark text-xs">₹8,217</span>
+                                    <button onclick="quickAddToCart(2); toggleHotspot(2)"
+                                        class="bg-brand-orange hover:bg-brand-orangeHover text-white text-[9px] font-black px-2.5 py-1 rounded-full transition shadow-sm">
+                                        + Add
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- arrow caret -->
+                        <div
+                            class="absolute bottom-[-6px] right-[30%] w-3 h-3 bg-white border-r border-b border-[#f0ebe4]/60 rotate-45">
+                        </div>
+                    </div>
+
+                    <!-- Hotspot 3: Dinner Set -->
+                    <button onclick="toggleHotspot(3)"
+                        class="absolute top-[44%] left-[45%] z-20 group/spot flex items-center justify-center focus:outline-none"
+                        aria-label="Shop Dinner Set">
+                        <span class="absolute w-8 h-8 rounded-full bg-brand-orange/40 animate-ping"></span>
+                        <span
+                            class="relative w-6 h-6 rounded-full bg-brand-orange text-white border-2 border-white flex items-center justify-center shadow-lg transition-transform group-hover/spot:scale-110">
+                            <i class="fa-solid fa-plus text-[9px]"></i>
+                        </span>
+                    </button>
+                    <!-- Hotspot 3 Popover -->
+                    <div id="hotspot-popover-3"
+                        class="absolute top-[18%] left-[20%] z-30 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-2xl border border-[#f0ebe4]/60 w-[240px] pointer-events-none opacity-0 scale-95 transition-all duration-300 text-left">
+                        <div class="flex gap-3">
+                            <img src="images/dinner_set.png" alt="Ceramic Dinner Set"
+                                class="w-14 h-14 rounded-xl object-contain bg-brand-cream border border-[#f0ebe4]/40 p-1">
+                            <div class="flex-grow text-left">
+                                <h4 class="font-extrabold text-brand-dark text-xs truncate">Ceramic Dinner Set</h4>
+                                <p class="text-[10px] text-brand-muted font-bold truncate mt-0.5">Cream Speckled Matte
+                                </p>
+                                <div class="flex items-center justify-between mt-2">
+                                    <span class="font-black text-brand-dark text-xs">₹6,557</span>
+                                    <button onclick="quickAddToCart(3); toggleHotspot(3)"
+                                        class="bg-brand-orange hover:bg-brand-orangeHover text-white text-[9px] font-black px-2.5 py-1 rounded-full transition shadow-sm">
+                                        + Add
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- arrow caret -->
+                        <div
+                            class="absolute bottom-[-6px] left-[45%] w-3 h-3 bg-white border-r border-b border-[#f0ebe4]/60 rotate-45">
+                        </div>
+                    </div>
+
+                    <!-- Hotspot 4: Glass Storage Jar -->
+                    <button onclick="toggleHotspot(4)"
+                        class="absolute top-[28%] left-[78%] z-20 group/spot flex items-center justify-center focus:outline-none"
+                        aria-label="Shop Storage Jars">
+                        <span class="absolute w-8 h-8 rounded-full bg-brand-orange/40 animate-ping"></span>
+                        <span
+                            class="relative w-6 h-6 rounded-full bg-brand-orange text-white border-2 border-white flex items-center justify-center shadow-lg transition-transform group-hover/spot:scale-110">
+                            <i class="fa-solid fa-plus text-[9px]"></i>
+                        </span>
+                    </button>
+                    <!-- Hotspot 4 Popover -->
+                    <div id="hotspot-popover-4"
+                        class="absolute top-[5%] right-[6%] z-30 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-2xl border border-[#f0ebe4]/60 w-[240px] pointer-events-none opacity-0 scale-95 transition-all duration-300 text-left">
+                        <div class="flex gap-3">
+                            <img src="images/storage_jars.png" alt="Glass Storage Jar"
+                                class="w-14 h-14 rounded-xl object-contain bg-brand-cream border border-[#f0ebe4]/40 p-1">
+                            <div class="flex-1 min-w-0">
+                                <h4 class="font-extrabold text-brand-dark text-xs truncate">Glass Storage Jar</h4>
+                                <p class="text-[10px] text-brand-muted font-bold truncate mt-0.5">Bamboo Airtight Lid
+                                </p>
+                                <div class="flex items-center justify-between mt-2">
+                                    <span class="font-black text-brand-dark text-xs">₹1,992</span>
+                                    <button onclick="quickAddToCart(5); toggleHotspot(4)"
+                                        class="bg-brand-orange hover:bg-brand-orangeHover text-white text-[9px] font-black px-2.5 py-1 rounded-full transition shadow-sm">
+                                        + Add
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- arrow caret -->
+                        <div
+                            class="absolute bottom-[-6px] right-[24%] w-3 h-3 bg-white border-r border-b border-[#f0ebe4]/60 rotate-45">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Products in this Look List -->
+            <div class="lg:col-span-5 flex flex-col justify-between" data-aos="fade-left" data-aos-delay="150">
+                <div
+                    class="bg-white rounded-[2.5rem] border border-[#f0ebe4]/60 p-6 md:p-8 flex-grow flex flex-col justify-between shadow-xs">
+                    <div>
+                        <span class="text-[9px] uppercase font-bold text-brand-orange tracking-widest block mb-1">Room
+                            Setup</span>
+                        <h3 class="font-black text-xl text-brand-dark mb-6">Featured in this Look</h3>
+
+                        <div class="space-y-4">
+                            <!-- Item 1 -->
+                            <div onmouseenter="highlightHotspot(1, true)" onmouseleave="highlightHotspot(1, false)"
+                                onclick="toggleHotspot(1)"
+                                class="flex items-center gap-4 p-3 rounded-2xl hover:bg-brand-cream border border-transparent hover:border-[#f0ebe4]/60 transition-all cursor-pointer group/item">
+                                <img src="images/dining_chair.png" alt="Modern Dining Chair"
+                                    class="w-12 h-12 rounded-xl object-contain bg-brand-cream border border-[#f0ebe4]/30 p-1">
+                                <div class="flex-grow text-left">
+                                    <h4
+                                        class="font-bold text-xs text-brand-dark group-hover/item:text-brand-orange transition">
+                                        Modern Dining Chair</h4>
+                                    <div class="flex items-center gap-1 mt-1 text-brand-orange text-[9px]">
+                                        <i class="fa-solid fa-star"></i><span
+                                            class="text-brand-dark font-medium">4.9</span>
+                                    </div>
+                                </div>
+                                <span class="font-black text-brand-dark text-xs">₹11,537</span>
+                            </div>
+
+                            <!-- Item 2 -->
+                            <div onmouseenter="highlightHotspot(2, true)" onmouseleave="highlightHotspot(2, false)"
+                                onclick="toggleHotspot(2)"
+                                class="flex items-center gap-4 p-3 rounded-2xl hover:bg-brand-cream border border-transparent hover:border-[#f0ebe4]/60 transition-all cursor-pointer group/item">
+                                <img src="images/side_table.png" alt="Minimalist Side Table"
+                                    class="w-12 h-12 rounded-xl object-contain bg-brand-cream border border-[#f0ebe4]/30 p-1">
+                                <div class="flex-grow text-left">
+                                    <h4
+                                        class="font-bold text-xs text-brand-dark group-hover/item:text-brand-orange transition">
+                                        Minimalist Side Table</h4>
+                                    <div class="flex items-center gap-1 mt-1 text-brand-orange text-[9px]">
+                                        <i class="fa-solid fa-star"></i><span
+                                            class="text-brand-dark font-medium">4.8</span>
+                                    </div>
+                                </div>
+                                <span class="font-black text-brand-dark text-xs">₹8,217</span>
+                            </div>
+
+                            <!-- Item 3 -->
+                            <div onmouseenter="highlightHotspot(3, true)" onmouseleave="highlightHotspot(3, false)"
+                                onclick="toggleHotspot(3)"
+                                class="flex items-center gap-4 p-3 rounded-2xl hover:bg-brand-cream border border-transparent hover:border-[#f0ebe4]/60 transition-all cursor-pointer group/item">
+                                <img src="images/dinner_set.png" alt="Ceramic Dinner Set"
+                                    class="w-12 h-12 rounded-xl object-contain bg-brand-cream border border-[#f0ebe4]/30 p-1">
+                                <div class="flex-grow text-left">
+                                    <h4
+                                        class="font-bold text-xs text-brand-dark group-hover/item:text-brand-orange transition">
+                                        Ceramic Dinner Set</h4>
+                                    <div class="flex items-center gap-1 mt-1 text-brand-orange text-[9px]">
+                                        <i class="fa-solid fa-star"></i><span
+                                            class="text-brand-dark font-medium">5.0</span>
+                                    </div>
+                                </div>
+                                <span class="font-black text-brand-dark text-xs">₹6,557</span>
+                            </div>
+
+                            <!-- Item 4 -->
+                            <div onmouseenter="highlightHotspot(4, true)" onmouseleave="highlightHotspot(4, false)"
+                                onclick="toggleHotspot(4)"
+                                class="flex items-center gap-4 p-3 rounded-2xl hover:bg-brand-cream border border-transparent hover:border-[#f0ebe4]/60 transition-all cursor-pointer group/item">
+                                <img src="images/storage_jars.png" alt="Glass Storage Jar"
+                                    class="w-12 h-12 rounded-xl object-contain bg-brand-cream border border-[#f0ebe4]/30 p-1">
+                                <div class="flex-grow text-left">
+                                    <h4
+                                        class="font-bold text-xs text-brand-dark group-hover/item:text-brand-orange transition">
+                                        Glass Storage Jar</h4>
+                                    <div class="flex items-center gap-1 mt-1 text-brand-orange text-[9px]">
+                                        <i class="fa-solid fa-star"></i><span
+                                            class="text-brand-dark font-medium">4.7</span>
+                                    </div>
+                                </div>
+                                <span class="font-black text-brand-dark text-xs">₹1,992</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-[#f0ebe4]/80 flex items-center justify-between">
+                        <div class="text-left">
+                            <span class="text-[9px] uppercase font-bold text-brand-muted">Combined Look Price</span>
+                            <span class="font-black text-brand-dark text-lg block">₹28,303</span>
+                        </div>
+                        <button onclick="addAllLookItemsToCart()"
+                            class="bg-brand-dark hover:bg-brand-orange text-white text-xs font-bold px-6 py-3 rounded-full transition shadow-md flex items-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Shop Entire Room
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Hotspot script helper -->
+    <script>
+        let activeHotspot = null;
+
+        function toggleHotspot(id) {
+            const popover = document.getElementById(`hotspot-popover-${id}`);
+            if (!popover) return;
+
+            // If clicking the active one, hide it
+            if (activeHotspot === id) {
+                popover.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+                popover.classList.remove('opacity-100', 'scale-100', 'pointer-events-auto');
+                activeHotspot = null;
+                return;
+            }
+
+            // Hide any other active popover
+            if (activeHotspot !== null) {
+                const oldPopover = document.getElementById(`hotspot-popover-${activeHotspot}`);
+                if (oldPopover) {
+                    oldPopover.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+                    oldPopover.classList.remove('opacity-100', 'scale-100', 'pointer-events-auto');
+                }
+            }
+
+            // Show this popover
+            popover.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
+            popover.classList.add('opacity-100', 'scale-100', 'pointer-events-auto');
+            activeHotspot = id;
+        }
+
+        // Highlight hotspot on list item hover
+        function highlightHotspot(id, isHighlight) {
+            const spotButton = document.querySelector(`button[onclick="toggleHotspot(${id})"]`);
+            if (!spotButton) return;
+            const innerCircle = spotButton.querySelector('span:nth-child(2)');
+            if (isHighlight) {
+                innerCircle.classList.add('scale-125', 'bg-brand-orangeHover');
+            } else {
+                innerCircle.classList.remove('scale-125', 'bg-brand-orangeHover');
+            }
+        }
+
+        function addAllLookItemsToCart() {
+            // IDs are 1, 2, 3, 5
+            quickAddToCart(1);
+            setTimeout(() => quickAddToCart(2), 200);
+            setTimeout(() => quickAddToCart(3), 400);
+            setTimeout(() => quickAddToCart(5), 600);
+
+            // Show toast summary
+            setTimeout(() => {
+                showToast("Room Collection Added", "All 4 showroom items were added to your cart successfully.");
+            }, 1000);
+        }
+
+        // Close popovers when clicking outside
+        document.addEventListener('click', function (event) {
+            const isClickInsideSpot = event.target.closest('button[onclick^="toggleHotspot"]');
+            const isClickInsidePopover = event.target.closest('div[id^="hotspot-popover-"]');
+            const isClickInsideItem = event.target.closest('div[onclick^="toggleHotspot"]');
+
+            if (!isClickInsideSpot && !isClickInsidePopover && !isClickInsideItem && activeHotspot !== null) {
+                const popover = document.getElementById(`hotspot-popover-${activeHotspot}`);
+                if (popover) {
+                    popover.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+                    popover.classList.remove('opacity-100', 'scale-100', 'pointer-events-auto');
+                }
+                activeHotspot = null;
+            }
+        });
+    </script>
+
+
+    <!-- ======== GALLERY SPOTLIGHT SECTION ======== -->
+    <section id="gallery" class="max-w-[85rem] mx-auto px-4 sm:px-6 md:px-8 py-20 border-t border-[#f0ebe4]/30"
+        data-aos="fade-up">
+        <div class="text-center mb-16">
+            <span class="text-brand-orange font-bold uppercase tracking-[0.3em] text-xs">Visual Story</span>
+            <h2 class="text-4xl md:text-5xl font-black tracking-tight mt-3">Curate Your <span
+                    class="text-brand-orange">Space</span></h2>
+            <p class="text-brand-charcoal mt-3 max-w-md mx-auto font-medium">Explore how our signature pieces complement
+                each other to create warm, inviting layouts.</p>
+        </div>
+
+        <div class="grid grid-cols-3 md:grid-cols-6 gap-4 md:gap-6 items-stretch">
+
+            <!-- Left Column: Spotlight Chair (spans full width of 3 columns on mobile, 3/6 columns and 3 rows on md+) -->
+            <div class="col-span-3 md:col-span-3 md:row-span-3 flex" data-aos="fade-right">
+                <div
+                    class="w-full relative overflow-hidden rounded-[2.5rem] border border-[#f0ebe4]/60 bg-brand-cream flex items-center justify-center p-4 aspect-square md:aspect-auto min-h-[380px] md:min-h-full group shadow-xs">
+                    <!-- Background blobs/shapes -->
+                    <div
+                        class="absolute w-72 h-72 rounded-full bg-brand-orange/5 blur-3xl -top-12 -left-12 pointer-events-none">
+                    </div>
+                    <div
+                        class="absolute w-72 h-72 rounded-full bg-brand-charcoal/5 blur-3xl -bottom-12 -right-12 pointer-events-none">
+                    </div>
+
+                    <!-- Spotlight Image (increased size using scale-[1.3] and reduced card padding to p-4) -->
+                    <img src="images/hero_chair.png" alt="Signature Lounge Chair"
+                        class="w-[115%] h-[90%] object-contain z-10 scale-[1.3] group-hover:scale-[1.38] transition-transform duration-700 ease-in-out mb-16">
+
+                    <!-- Floating Tag -->
+                    <div
+                        class="absolute bottom-6 left-6 right-6 z-20 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-xl border border-[#f0ebe4]/60 flex items-center justify-between hover:scale-[1.02] transition-transform duration-300">
+                        <div class="text-left">
+                            <span
+                                class="text-[9px] uppercase font-bold text-brand-orange tracking-widest block">Signature
+                                Design</span>
+                            <h4 class="font-extrabold text-sm text-brand-dark mt-0.5">Aesthetic Accent Chair</h4>
+                            <p class="text-xs text-brand-muted font-semibold mt-0.5">Cozy Beige Linen</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-black text-brand-dark text-base block">₹15,687</span>
+                            <a href="#shop"
+                                class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-orange hover:bg-brand-orangeHover text-white transition mt-1.5 shadow-sm"
+                                aria-label="View Details">
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Cell 1: Dining Chair -->
+            <div class="aspect-square bg-[#f5f0ea] rounded-2xl overflow-hidden border border-[#f0ebe4] relative group/thumb cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+                data-aos="fade-up" data-aos-delay="50">
+                <img src="images/dining_chair.png" alt="Dining Chair"
+                    class="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-500">
+                <div
+                    class="absolute bottom-2 left-2 right-2 bg-white/90 backdrop-blur-xs text-[10px] font-bold text-brand-dark text-center py-1.5 rounded-lg opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-300 shadow-xs">
+                    Dining Chair
+                </div>
+            </div>
+
+            <!-- Grid Cell 2: Side Table -->
+            <div class="aspect-square bg-[#f5f0ea] rounded-2xl overflow-hidden border border-[#f0ebe4] relative group/thumb cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+                data-aos="fade-up" data-aos-delay="100">
+                <img src="images/side_table.png" alt="Side Table"
+                    class="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-500">
+                <div
+                    class="absolute bottom-2 left-2 right-2 bg-white/90 backdrop-blur-xs text-[10px] font-bold text-brand-dark text-center py-1.5 rounded-lg opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-300 shadow-xs">
+                    Side Table
+                </div>
+            </div>
+
+            <!-- Grid Cell 3: Dinner Set -->
+            <div class="aspect-square bg-[#f5f0ea] rounded-2xl overflow-hidden border border-[#f0ebe4] relative group/thumb cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+                data-aos="fade-up" data-aos-delay="150">
+                <img src="images/dinner_set.png" alt="Dinner Set"
+                    class="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-500">
+                <div
+                    class="absolute bottom-2 left-2 right-2 bg-white/90 backdrop-blur-xs text-[10px] font-bold text-brand-dark text-center py-1.5 rounded-lg opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-300 shadow-xs">
+                    Ceramic Set
+                </div>
+            </div>
+
+            <!-- Grid Cell 4: Kitchen Rack -->
+            <div class="aspect-square bg-[#f5f0ea] rounded-2xl overflow-hidden border border-[#f0ebe4] relative group/thumb cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+                data-aos="fade-up" data-aos-delay="200">
+                <img src="images/kitchen_rack.png" alt="Kitchen Rack"
+                    class="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-500">
+                <div
+                    class="absolute bottom-2 left-2 right-2 bg-white/90 backdrop-blur-xs text-[10px] font-bold text-brand-dark text-center py-1.5 rounded-lg opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-300 shadow-xs">
+                    Kitchen Rack
+                </div>
+            </div>
+
+            <!-- Grid Cell 5: Storage Jars -->
+            <div class="aspect-square bg-[#f5f0ea] rounded-2xl overflow-hidden border border-[#f0ebe4] relative group/thumb cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+                data-aos="fade-up" data-aos-delay="250">
+                <img src="images/storage_jars.png" alt="Storage Jars"
+                    class="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-500">
+                <div
+                    class="absolute bottom-2 left-2 right-2 bg-white/90 backdrop-blur-xs text-[10px] font-bold text-brand-dark text-center py-1.5 rounded-lg opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-300 shadow-xs">
+                    Storage Jars
+                </div>
+            </div>
+
+            <!-- Grid Cell 6: Brown Accent Chair -->
+            <div class="aspect-square bg-[#f5f0ea] rounded-2xl overflow-hidden border border-[#f0ebe4] relative group/thumb cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+                data-aos="fade-up" data-aos-delay="300">
+                <img src="images/hero_chair_brown.png" alt="Brown Accent Chair"
+                    class="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-500">
+                <div
+                    class="absolute bottom-2 left-2 right-2 bg-white/90 backdrop-blur-xs text-[10px] font-bold text-brand-dark text-center py-1.5 rounded-lg opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-300 shadow-xs">
+                    Leather Brown
+                </div>
+            </div>
+
+            <!-- Grid Cell 7: Grey Accent Chair -->
+            <div class="aspect-square bg-[#f5f0ea] rounded-2xl overflow-hidden border border-[#f0ebe4] relative group/thumb cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+                data-aos="fade-up" data-aos-delay="350">
+                <img src="images/hero_chair_grey.png" alt="Grey Accent Chair"
+                    class="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-500">
+                <div
+                    class="absolute bottom-2 left-2 right-2 bg-white/90 backdrop-blur-xs text-[10px] font-bold text-brand-dark text-center py-1.5 rounded-lg opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-300 shadow-xs">
+                    Slate Grey
+                </div>
+            </div>
+
+            <!-- Grid Cell 8: Kitchen Essentials -->
+            <div class="aspect-square bg-[#f5f0ea] rounded-2xl overflow-hidden border border-[#f0ebe4] relative group/thumb cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+                data-aos="fade-up" data-aos-delay="400">
+                <img src="images/kitchen_essentials.png" alt="Kitchen Essentials"
+                    class="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-500">
+                <div
+                    class="absolute bottom-2 left-2 right-2 bg-white/90 backdrop-blur-xs text-[10px] font-bold text-brand-dark text-center py-1.5 rounded-lg opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-300 shadow-xs">
+                    Kitchen Pots
+                </div>
+            </div>
+
+            <!-- Grid Cell 9: Living Room Lifestyle -->
+            <div class="aspect-square bg-[#f5f0ea] rounded-2xl overflow-hidden border border-[#f0ebe4] relative group/thumb cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+                data-aos="fade-up" data-aos-delay="450">
+                <img src="images/living_room_collection.png" alt="Living Room Lifestyle"
+                    class="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-500">
+                <div
+                    class="absolute bottom-2 left-2 right-2 bg-white/90 backdrop-blur-xs text-[10px] font-bold text-brand-dark text-center py-1.5 rounded-lg opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-300 shadow-xs">
+                    Living Space
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ======== LIMITED TIME BANNER ======== -->
+    <section class="max-w-7xl mx-auto px-6 md:px-8 py-12">
+        <div class="bg-brand-dark rounded-[3.5rem] p-12 md:p-20 text-white relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-12"
+            data-aos="fade-up">
+            <!-- Gradient Deco Blobs -->
+            <div class="absolute top-0 right-0 w-96 h-96 bg-[#d87c3c]/10 rounded-full blur-[100px]"></div>
+            <div class="absolute bottom-0 left-0 w-80 h-80 bg-[#d87c3c]/5 rounded-full blur-[80px]"></div>
+
+            <!-- Left Info -->
+            <div class="w-full lg:w-1/2 flex flex-col items-start text-left relative z-10 space-y-6">
+                <span
+                    class="text-xs font-bold tracking-widest text-brand-orange uppercase bg-white/10 px-4 py-2 rounded-full border border-white/10">
+                    Limited Time Offer
+                </span>
+                <h2 class="text-4xl md:text-5xl font-black tracking-tight leading-[1.1]">
+                    Up to <span class="text-brand-orange font-bold">40% Off</span> <br>on Bestsellers
+                </h2>
+                <p class="text-white/70 max-w-md font-medium text-sm sm:text-base">
+                    Revamp your living space with our top-rated pieces. Premium quality kitchen accessories and living
+                    room comfort now within your reach.
+                </p>
+
+                <!-- Countdown Timer -->
+                <div class="flex items-center gap-4 py-2">
+                    <div class="flex flex-col items-center">
+                        <div id="countdown-hours"
+                            class="w-16 h-16 rounded-2xl bg-white text-brand-dark flex items-center justify-center font-bold text-2xl">
+                            04</div>
+                        <span class="text-[9px] uppercase font-bold text-white/50 mt-1.5 tracking-wider">Hours</span>
+                    </div>
+                    <span class="text-brand-orange font-black text-2xl">:</span>
+                    <div class="flex flex-col items-center">
+                        <div id="countdown-minutes"
+                            class="w-16 h-16 rounded-2xl bg-white text-brand-dark flex items-center justify-center font-bold text-2xl">
+                            32</div>
+                        <span class="text-[9px] uppercase font-bold text-white/50 mt-1.5 tracking-wider">Mins</span>
+                    </div>
+                    <span class="text-brand-orange font-black text-2xl">:</span>
+                    <div class="flex flex-col items-center">
+                        <div id="countdown-seconds"
+                            class="w-16 h-16 rounded-2xl bg-white text-brand-dark flex items-center justify-center font-bold text-2xl">
+                            15</div>
+                        <span class="text-[9px] uppercase font-bold text-white/50 mt-1.5 tracking-wider">Secs</span>
+                    </div>
+                </div>
+
+                <a href="#shop"
+                    class="bg-brand-orange hover:bg-brand-orangeHover text-white px-8 py-3.5 rounded-full font-bold text-sm tracking-wide transition shadow-lg inline-block">
+                    Grab the Deal Now
+                </a>
+            </div>
+
+            <!-- Right Graphic -->
+            <div class="w-full lg:w-1/2 relative flex justify-center lg:justify-end z-10">
+                <div class="relative w-10/12 md:w-8/12 lg:w-11/12 xl:w-10/12">
+                    <!-- behind decoration -->
+                    <div class="absolute inset-0 bg-brand-orange/10 rounded-[2.5rem] rotate-2 -z-10"></div>
+                    <img src="images/offer_furniture.png" alt="Sideboard and Chair"
+                        class="w-full h-auto object-contain rounded-[2.5rem] hover:rotate-1 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- ======== BLOG / INSPIRATION ======== -->
+    <section id="blog" class="max-w-7xl mx-auto px-6 md:px-8 py-20 bg-brand-cream border-t border-[#f0ebe4]/30">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12" data-aos="fade-up">
+            <div class="text-left">
+                <span class="text-brand-orange font-bold uppercase tracking-[0.3em] text-xs">Stay Inspired</span>
+                <h2 class="text-4xl md:text-5xl font-black tracking-tight mt-2">Home Inspiration</h2>
+            </div>
+            <a href="#"
+                class="text-sm font-bold text-brand-orange hover:underline flex items-center gap-2 mt-2 md:mt-0">
+                All Articles <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <!-- Blog Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <!-- Blog 1 -->
+            <div class="bg-white rounded-3xl overflow-hidden border border-[#f0ebe4] shadow-sm flex flex-col justify-between card-hover"
+                data-aos="fade-up">
+                <div>
+                    <div class="overflow-hidden aspect-[4/3] bg-brand-cream">
+                        <img src="images/blog_living.png" alt="Living Room refresh"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6 text-left">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-brand-orange">August 10, 2026 •
+                            Decor Tips</span>
+                        <h3
+                            class="font-extrabold text-lg text-brand-dark mt-2 mb-3 leading-snug hover:text-brand-orange transition">
+                            7 Easy Ways to Refresh Your Living Room
+                        </h3>
+                        <p class="text-brand-muted text-xs sm:text-sm leading-relaxed font-semibold">
+                            Discover simple layout tricks, cushion styling updates, and ambient lighting rules to
+                            completely transform your family space.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-6 pb-6 pt-2 text-left">
+                    <a href="#"
+                        class="text-xs font-bold uppercase tracking-widest text-brand-dark hover:text-brand-orange transition flex items-center gap-1.5">
+                        Read Article <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Blog 2 -->
+            <div class="bg-white rounded-3xl overflow-hidden border border-[#f0ebe4] shadow-sm flex flex-col justify-between card-hover"
+                data-aos="fade-up" data-aos-delay="100">
+                <div>
+                    <div class="overflow-hidden aspect-[4/3] bg-brand-cream">
+                        <img src="images/blog_kitchen.png" alt="Kitchen Organization"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6 text-left">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-brand-orange">August 08, 2026 •
+                            Kitchen</span>
+                        <h3
+                            class="font-extrabold text-lg text-brand-dark mt-2 mb-3 leading-snug hover:text-brand-orange transition">
+                            Kitchen Organization Ideas That Actually Work
+                        </h3>
+                        <p class="text-brand-muted text-xs sm:text-sm leading-relaxed font-semibold">
+                            Maximize every inch of cabinet space, declutter your counters, and utilize vertical shelving
+                            for a functional kitchen setup.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-6 pb-6 pt-2 text-left">
+                    <a href="#"
+                        class="text-xs font-bold uppercase tracking-widest text-brand-dark hover:text-brand-orange transition flex items-center gap-1.5">
+                        Read Article <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Blog 3 -->
+            <div class="bg-white rounded-3xl overflow-hidden border border-[#f0ebe4] shadow-sm flex flex-col justify-between card-hover"
+                data-aos="fade-up" data-aos-delay="200">
+                <div>
+                    <div class="overflow-hidden aspect-[4/3] bg-brand-cream">
+                        <img src="images/blog_decor.png" alt="Budget bedroom styling"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6 text-left">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-brand-orange">August 05, 2026 •
+                            Home Care</span>
+                        <h3
+                            class="font-extrabold text-lg text-brand-dark mt-2 mb-3 leading-snug hover:text-brand-orange transition">
+                            Simple Home Decor Ideas on a Budget
+                        </h3>
+                        <p class="text-brand-muted text-xs sm:text-sm leading-relaxed font-semibold">
+                            Elevate your bedroom and hallway styling on a modest budget. Explore thrifting secrets,
+                            plants, and statement paint edits.
+                        </p>
+                    </div>
+                </div>
+                <div class="px-6 pb-6 pt-2 text-left">
+                    <a href="#"
+                        class="text-xs font-bold uppercase tracking-widest text-brand-dark hover:text-brand-orange transition flex items-center gap-1.5">
+                        Read Article <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ======== SERVICES FEATURES ======== -->
+    <section class="max-w-7xl mx-auto px-6 md:px-8 py-16 bg-white border-t border-[#f0ebe4]/40">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <!-- Item 1 -->
+            <div class="flex flex-col items-center">
+                <div
+                    class="w-14 h-14 rounded-2xl bg-brand-cream text-brand-orange flex items-center justify-center mb-4 text-xl shadow-xs">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+                <h4 class="font-bold text-brand-dark text-sm">Free Shipping</h4>
+                <p class="text-xs text-brand-muted mt-1 font-semibold">On all orders over ₹8,000</p>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="flex flex-col items-center">
+                <div
+                    class="w-14 h-14 rounded-2xl bg-brand-cream text-brand-orange flex items-center justify-center mb-4 text-xl shadow-xs">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </div>
+                <h4 class="font-bold text-brand-dark text-sm">Easy Returns</h4>
+                <p class="text-xs text-brand-muted mt-1 font-semibold">30-day hassle-free returns</p>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="flex flex-col items-center">
+                <div
+                    class="w-14 h-14 rounded-2xl bg-brand-cream text-brand-orange flex items-center justify-center mb-4 text-xl shadow-xs">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h4 class="font-bold text-brand-dark text-sm">Secure Payment</h4>
+                <p class="text-xs text-brand-muted mt-1 font-semibold">100% encrypted checkouts</p>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="flex flex-col items-center">
+                <div
+                    class="w-14 h-14 rounded-2xl bg-brand-cream text-brand-orange flex items-center justify-center mb-4 text-xl shadow-xs">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <h4 class="font-bold text-brand-dark text-sm">24/7 Support</h4>
+                <p class="text-xs text-brand-muted mt-1 font-semibold">Dedicated customer channel</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======== ABOUT SECTION ======== -->
+    <section id="about" class="max-w-[85rem] mx-auto px-4 sm:px-6 md:px-8 py-20 border-t border-[#f0ebe4]/40"
+        data-aos="fade-up">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+
+            <!-- Left Image -->
+            <div class="relative" data-aos="fade-right">
+                <div
+                    class="rounded-[2.5rem] overflow-hidden bg-brand-cream border border-[#f0ebe4]/60 aspect-square shadow-sm relative">
+                    <img src="images/blog_living.png" alt="About BKPHOMES Craftsmanship"
+                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+
+                    <!-- Floating Stat Badge -->
+                    <div
+                        class="absolute bottom-8 right-8 bg-white/95 backdrop-blur-md rounded-2xl p-5 shadow-xl border border-[#f0ebe4]/60 text-center animate-float hover:scale-105 transition-transform">
+                        <span class="block text-3xl font-black text-brand-orange">10+</span>
+                        <span class="text-[10px] font-bold text-brand-dark uppercase tracking-widest mt-1 block">Years
+                            of Craft</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Content -->
+            <div class="space-y-6 text-left" data-aos="fade-left">
+                <span class="text-brand-orange font-bold uppercase tracking-[0.3em] text-xs">Our Story</span>
+                <h2 class="text-4xl md:text-5xl font-black tracking-tight mt-3">Design That Defines You.</h2>
+                <p class="text-brand-charcoal leading-relaxed font-medium mt-4">
+                    At BKPHOMES, we believe that your home should be a reflection of your true self. Founded on the
+                    principles of minimalist elegance and uncompromising quality, our curated collections bridge the gap
+                    between timeless craftsmanship and modern utility.
+                </p>
+                <p class="text-brand-muted font-medium leading-relaxed">
+                    Every piece in our catalog is meticulously hand-picked to ensure it meets our rigorous standards for
+                    sustainability, durability, and aesthetic perfection. We don't just sell furniture; we help you
+                    curate environments where memories are made.
+                </p>
+
+                <div class="pt-4 flex items-center gap-6">
+                    <a href="shop.html" class="btn-hero">Explore Collection <i
+                            class="fa-solid fa-arrow-right text-xs"></i></a>
+
+                    <div class="flex items-center gap-3">
+                        <img src="images/avatar_1.png" alt="Founder"
+                            class="w-12 h-12 rounded-full border-2 border-white shadow-sm object-cover bg-[#f5f0ea]">
+                        <div>
+                            <span class="block font-bold text-brand-dark text-sm">Elena BKPHOMES</span>
+                            <span class="block text-[10px] uppercase font-bold text-brand-muted tracking-widest">Founder
+                                & Lead Designer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ======== LOCATION SECTION ======== -->
+    <section id="location" class="max-w-[85rem] mx-auto px-4 sm:px-6 md:px-8 py-20 border-t border-[#f0ebe4]/40"
+        data-aos="fade-up">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+            <!-- Left Info Panel (5 cols) -->
+            <div class="lg:col-span-5 space-y-8 text-left" data-aos="fade-right">
+                <div>
+                    <span class="text-brand-orange font-bold uppercase tracking-[0.3em] text-xs">Flagship Store</span>
+                    <h2 class="text-4xl md:text-5xl font-black tracking-tight mt-3">Visit BKPHOMES</h2>
+                    <p class="text-brand-charcoal mt-4 leading-relaxed font-medium">
+                        Experience BKPHOMES's premium craftsmanship in person. Discover curated room installations,
+                        touch our hand-picked materials, and collaborate with our in-house consultants to bring your
+                        dream interior to life.
+                    </p>
+                </div>
+
+                <!-- Details Grid -->
+                <div class="space-y-5">
+                    <!-- Address -->
+                    <div class="flex gap-4 items-start">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-white border border-[#f0ebe4] flex items-center justify-center text-brand-orange flex-shrink-0 shadow-xs">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-dark text-sm">Store Address</h4>
+                            <p class="text-xs text-brand-muted font-semibold mt-1">742 Evergreen Terrace, Suite 100,
+                                Seattle, WA 98101</p>
+                        </div>
+                    </div>
+
+                    <!-- Hours -->
+                    <div class="flex gap-4 items-start">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-white border border-[#f0ebe4] flex items-center justify-center text-brand-orange flex-shrink-0 shadow-xs">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-dark text-sm">Showroom Hours</h4>
+                            <p class="text-xs text-brand-muted font-semibold mt-1">
+                                Monday – Saturday: 9:00 AM – 8:00 PM <br>
+                                Sunday: 11:00 AM – 6:00 PM
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="flex gap-4 items-start">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-white border border-[#f0ebe4] flex items-center justify-center text-brand-orange flex-shrink-0 shadow-xs">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-dark text-sm">Get In Touch</h4>
+                            <p class="text-xs text-brand-muted font-semibold mt-1">
+                                Phone: +1 (555) 123-4567 <br>
+                                Email: showroom@bkphomes.com
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call to Actions -->
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <a href="https://maps.google.com/?q=742+Evergreen+Terrace,+Seattle,+WA+98101" target="_blank"
+                        class="btn-hero">
+                        Get Directions <i class="fa-solid fa-map-location-dot"></i>
+                    </a>
+                    <button
+                        onclick="showToast('Consultation Booked', 'Our team will contact you shortly to confirm your store design consultation.')"
+                        class="btn-outline">
+                        Book Consultation <i class="fa-regular fa-calendar-check text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Map Panel (7 cols) -->
+            <div class="lg:col-span-7" data-aos="fade-left" data-aos-delay="150">
+                <div
+                    class="relative w-full rounded-[2.5rem] border border-[#f0ebe4]/60 bg-brand-cream overflow-hidden p-3 aspect-video lg:aspect-auto lg:h-[480px] shadow-sm hover:shadow-xl transition-all duration-500">
+                    <!-- Elegant Map frame with a subtle warm/sepia filter overlay -->
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2689.704207907572!2d-122.33842188436942!3d47.60799797918512!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x54906ab2d3c5443d%3A0x67db23e7f41d3b07!2s742%20Evergreen%20Terrace%2C%20Seattle%2C%20WA%2098101!5e0!3m2!1sen!2sus!4v1655000000000!5m2!1sen!2sus"
+                        class="w-full h-full rounded-[2rem] border-0 transition-all duration-700 filter grayscale-[0.3] sepia-[0.1] contrast-[1.02] hover:grayscale-0"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                        title="BKPHOMES Seattle Showroom Location">
+                    </iframe>
+
+                    <!-- Floating Badge -->
+                    <div
+                        class="absolute top-8 left-8 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-xl border border-[#f0ebe4]/60 flex items-center gap-3.5 hover:scale-[1.02] transition-transform duration-300">
+                        <div
+                            class="w-9 h-9 rounded-xl bg-brand-orange text-white flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-store text-sm"></i>
+                        </div>
+                        <div class="text-left">
+                            <h4 class="font-extrabold text-xs text-brand-dark">BKPHOMES Seattle</h4>
+                            <p class="text-[10px] text-brand-muted font-bold mt-0.5">Flagship Showroom Open Daily</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ======== FOOTER ======== -->
+    <footer class="bg-brand-dark text-white/80 px-6 py-16">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-10 pb-12 border-b border-white/10">
+                <!-- Logo Column -->
+                <div class="col-span-2 text-left">
+                    <span class="text-2xl font-black text-white">BKPHOMES<span class="text-brand-orange">.</span></span>
+                    <p class="text-xs sm:text-sm text-white/50 mt-4 max-w-xs leading-relaxed font-medium">
+                        Curating timeless furniture for modern living. Elevating layouts, comfort, and interior design
+                        drops.
+                    </p>
+                    <div class="flex gap-4 mt-6 text-lg">
+                        <a href="#"
+                            class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-orange text-white flex items-center justify-center transition"><i
+                                class="fa-brands fa-instagram text-sm"></i></a>
+                        <a href="#"
+                            class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-orange text-white flex items-center justify-center transition"><i
+                                class="fa-brands fa-pinterest text-sm"></i></a>
+                        <a href="#"
+                            class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-orange text-white flex items-center justify-center transition"><i
+                                class="fa-brands fa-x-twitter text-sm"></i></a>
+                        <a href="#"
+                            class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-orange text-white flex items-center justify-center transition"><i
+                                class="fa-brands fa-youtube text-sm"></i></a>
+                    </div>
+                </div>
+
+                <!-- Shop links -->
+                <div class="text-left">
+                    <h5 class="font-bold text-white text-xs uppercase tracking-wider">Shop</h5>
+                    <ul class="mt-4 space-y-3 text-xs sm:text-sm text-white/60 font-semibold">
+                        <li><a href="#shop" class="hover:text-white transition">New Arrivals</a></li>
+                        <li><a href="#shop" class="hover:text-white transition">Best Sellers</a></li>
+                        <li><a href="#collections" class="hover:text-white transition">Living Decor</a></li>
+                        <li><a href="#collections" class="hover:text-white transition">Kitchen Gear</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support links -->
+                <div class="text-left">
+                    <h5 class="font-bold text-white text-xs uppercase tracking-wider">Support</h5>
+                    <ul class="mt-4 space-y-3 text-xs sm:text-sm text-white/60 font-semibold">
+                        <li><a href="#" class="hover:text-white transition">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Return Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition">Track Orders</a></li>
+                        <li><a href="#" class="hover:text-white transition">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company links -->
+                <div class="text-left">
+                    <h5 class="font-bold text-white text-xs uppercase tracking-wider">Company</h5>
+                    <ul class="mt-4 space-y-3 text-xs sm:text-sm text-white/60 font-semibold">
+                        <li><a href="#" class="hover:text-white transition">Our Story</a></li>
+                        <li><a href="#location" class="hover:text-white transition">Store Location</a></li>
+                        <li><a href="#" class="hover:text-white transition">Sustainability</a></li>
+                        <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="pt-8 text-xs text-white/40 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <span>© 2026 BKPHOMES · all rights reserved</span>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition">Cookie Settings</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======== PURE TAILWIND CART DRAWER ======== -->
+    <!-- Backdrop -->
+    <div id="cartBackdrop" onclick="toggleCartDrawer(false)"
+        class="fixed inset-0 bg-black/40 z-40 hidden backdrop-blur-xs transition-opacity duration-300 opacity-0"></div>
+    <!-- Drawer Panel -->
+    <div id="cartDrawer"
+        class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-white border-l border-[#f0ebe4] shadow-2xl flex flex-col justify-between transform translate-x-full transition-transform duration-300 text-brand-dark">
+        <!-- Header -->
+        <div class="p-6 border-b border-[#f0ebe4] flex justify-between items-center bg-brand-cream">
+            <h3 class="font-extrabold text-lg">Shopping Cart</h3>
+            <button onclick="toggleCartDrawer(false)" class="text-brand-dark hover:text-brand-orange text-xl"
+                aria-label="Close cart">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <!-- Scrollable Items Area -->
+        <div class="flex-grow overflow-y-auto p-6">
+            <div id="cart-empty-message" class="text-center py-24 flex flex-col items-center space-y-4">
+                <i class="fa-solid fa-basket-shopping text-5xl text-[#ede8e0]"></i>
+                <p class="text-brand-muted text-sm font-bold">Your cart is empty.</p>
+                <button onclick="toggleCartDrawer(false)"
+                    class="text-brand-orange text-xs font-bold underline hover:text-brand-orangeHover">Continue
+                    Shopping</button>
+            </div>
+            <!-- Items Container -->
+            <ul id="cart-items-list" class="space-y-4"></ul>
+        </div>
+        <!-- Footer / Subtotal -->
+        <div id="cart-footer-info" class="p-6 border-t border-[#f0ebe4] bg-brand-cream hidden text-left">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-sm font-bold text-brand-muted">Subtotal</span>
+                <span id="cart-subtotal" class="font-black text-xl text-brand-dark">₹0</span>
+            </div>
+            <p class="text-[10px] font-semibold text-brand-muted mb-5 leading-normal">Shipping, taxes, and discounts
+                calculated at checkout.</p>
+            <button onclick="checkout()"
+                class="w-full bg-brand-dark hover:bg-brand-orange text-white py-4 rounded-full font-bold text-sm tracking-wide transition shadow-md">
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- ======== PURE TAILWIND QUICK VIEW MODAL ======== -->
+    <div id="quickViewModal"
+        class="fixed inset-0 z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-xs" onclick="toggleQuickViewModal(false)"></div>
+        <!-- Content Card -->
+        <div
+            class="bg-white rounded-[2.5rem] overflow-hidden border border-[#f0ebe4] shadow-2xl max-w-3xl w-full mx-4 relative transform scale-95 transition-transform duration-300 z-10 flex flex-col md:flex-row">
+            <!-- Close -->
+            <button onclick="toggleQuickViewModal(false)"
+                class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/80 hover:bg-white text-brand-dark flex items-center justify-center z-20 shadow-sm border border-[#f0ebe4]"
+                aria-label="Close modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Image Column -->
+            <div class="w-full md:w-1/2 bg-[#f5f0ea] flex items-center justify-center p-6 min-h-[300px]">
+                <img id="modal-product-img" src="" alt="" class="max-w-full max-h-[340px] object-contain rounded-2xl">
+            </div>
+
+            <!-- Info Column -->
+            <div class="w-full md:w-1/2 p-8 flex flex-col justify-between text-left">
+                <div class="space-y-4">
+                    <span id="modal-product-category"
+                        class="text-[10px] font-black uppercase tracking-widest text-brand-orange bg-brand-orange/10 px-3 py-1 rounded-full">Dining
+                        Furniture</span>
+                    <h2 id="modal-product-title" class="text-2xl font-black text-brand-dark leading-tight mt-1">Cozy
+                        Dining Chair</h2>
+                    <div class="flex items-center gap-1.5 text-brand-orange text-xs">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                        <span class="text-[10px] text-brand-muted ml-1.5 font-bold">(42 reviews)</span>
+                    </div>
+                    <p id="modal-product-price" class="text-2xl font-black text-brand-dark">₹11,537</p>
+                    <p id="modal-product-description"
+                        class="text-brand-muted text-xs sm:text-sm leading-relaxed font-semibold">
+                        Elevate your kitchen layout with this beautifully designed accent. Woven details with a premium
+                        durable structure.
+                    </p>
+                </div>
+
+                <div class="pt-6 border-t border-[#f0ebe4] mt-6">
+                    <div class="flex items-center gap-3">
+                        <!-- quantity selectors -->
+                        <div
+                            class="flex items-center border border-[#f0ebe4] rounded-full px-3.5 py-1.5 bg-brand-cream">
+                            <button onclick="decrementModalQty()"
+                                class="w-5 text-brand-dark hover:text-brand-orange font-black">-</button>
+                            <span id="modal-qty" class="w-8 text-center text-xs font-bold">1</span>
+                            <button onclick="incrementModalQty()"
+                                class="w-5 text-brand-dark hover:text-brand-orange font-black">+</button>
+                        </div>
+
+                        <button onclick="addModalProductToCart()"
+                            class="flex-grow bg-brand-dark hover:bg-brand-orange text-white py-3 px-6 rounded-full text-xs font-bold tracking-wide transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-bag-shopping"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======== PURE TAILWIND VIDEO STORY MODAL ======== -->
+    <div id="videoModal"
+        class="fixed inset-0 z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-xs" onclick="toggleVideoModal(false)"></div>
+        <div
+            class="bg-brand-dark rounded-3xl overflow-hidden shadow-2xl max-w-2xl w-full mx-4 relative transform scale-95 transition-transform duration-300 z-10">
+            <button onclick="toggleVideoModal(false)"
+                class="absolute top-4 right-4 text-white/70 hover:text-white text-xl z-20" aria-label="Close video"><i
+                    class="fa-solid fa-xmark"></i></button>
+            <div class="aspect-video relative w-full h-full bg-cover bg-center flex items-center justify-center"
+                style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('images/offer_furniture.png')">
+                <div class="text-center text-white p-6 relative z-10 space-y-3">
+                    <span
+                        class="w-14 h-14 rounded-full bg-brand-orange text-white flex items-center justify-center shadow-lg mx-auto hover:scale-105 transition cursor-pointer">
+                        <i class="fa-solid fa-play text-lg ml-0.5"></i>
+                    </span>
+                    <h3 class="font-extrabold text-lg">Behind BKPHOMES Designs</h3>
+                    <p class="text-xs text-white/70 max-w-xs mx-auto">Discover how our teams create sustainable,
+                        high-fidelity layouts for premium modern spaces.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======== PURE TAILWIND SEARCH OVERLAY MODAL ======== -->
+    <div id="searchModal"
+        class="fixed inset-0 z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-xs" onclick="toggleSearchModal(false)"></div>
+        <div
+            class="bg-white rounded-3xl border border-[#f0ebe4] shadow-2xl max-w-md w-full mx-4 p-6 relative transform scale-95 transition-transform duration-300 z-10 text-left">
+            <div class="flex justify-between items-center mb-4">
+                <h5 class="font-black text-brand-dark text-lg">Search Catalog</h5>
+                <button onclick="toggleSearchModal(false)" class="text-brand-dark hover:text-brand-orange"
+                    aria-label="Close search"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="handleSearch(event)">
+                <div
+                    class="flex border border-[#f0ebe4] rounded-full overflow-hidden bg-brand-cream focus-within:ring-1 focus-within:ring-brand-orange">
+                    <input type="search" placeholder="Type chair, table, dinnerset..."
+                        class="px-4 py-3 bg-transparent border-0 flex-grow text-xs focus:outline-none" id="search-input"
+                        required>
+                    <button type="submit" class="bg-brand-dark hover:bg-brand-orange text-white px-5 transition-colors">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    </button>
+                </div>
+            </form>
+            <div class="mt-4">
+                <span class="text-[9px] uppercase font-bold text-brand-muted tracking-wider">Popular Terms</span>
+                <div class="flex flex-wrap gap-2 mt-2">
+                    <button onclick="clickPopularSearch('Chair')"
+                        class="text-xs bg-[#ede8e0] hover:bg-brand-orange hover:text-white px-3 py-1 rounded-full text-brand-charcoal transition-colors">Chair</button>
+                    <button onclick="clickPopularSearch('Dinner Set')"
+                        class="text-xs bg-[#ede8e0] hover:bg-brand-orange hover:text-white px-3 py-1 rounded-full text-brand-charcoal transition-colors">Dinner
+                        Set</button>
+                    <button onclick="clickPopularSearch('Table')"
+                        class="text-xs bg-[#ede8e0] hover:bg-brand-orange hover:text-white px-3 py-1 rounded-full text-brand-charcoal transition-colors">Table</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======== TOAST NOTIFICATIONS ======== -->
+    <div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+        <!-- Toast item structure (Hidden initially) -->
+        <div id="customToast"
+            class="bg-white border border-[#f0ebe4] shadow-2xl rounded-2xl p-4 w-72 flex gap-3.5 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none text-left"
+            style="border-left: 4px solid #d87c3c;">
+            <div class="text-brand-orange text-lg pt-0.5">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+            <div class="flex-grow space-y-1">
+                <h5 id="toast-title" class="font-extrabold text-xs text-brand-dark uppercase tracking-wider">Title</h5>
+                <p id="toast-message" class="text-xs text-brand-muted font-semibold leading-normal">Message goes here.
+                </p>
+            </div>
+            <button onclick="dismissToast()" class="text-brand-muted hover:text-brand-orange text-xs self-start"
+                aria-label="Dismiss toast">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main scripts link -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
